@@ -1,0 +1,70 @@
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Stats (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: show_icons=true&hide_border=false&border_radius=20&bg_color=135,1e1b4b,312e81&border_color=4338ca&title_color=c7d2fe&text_color=e0e7ff&icon_color=a78bfa&ring_color=818cf8
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stats (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: show_icons=true&hide_border=false&border_radius=20&bg_color=135,eef2ff,f5f3ff&border_color=c7d2fe&title_color=4338ca&text_color=1e1b4b&icon_color=7c3aed&ring_color=6366f1
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=6&hide_border=false&border_radius=20&bg_color=135,1e1b4b,312e81&border_color=4338ca&title_color=c7d2fe&text_color=e0e7ff
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=6&hide_border=false&border_radius=20&bg_color=135,eef2ff,f5f3ff&border_color=c7d2fe&title_color=4338ca&text_color=1e1b4b
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin mac-setup (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=bseunig&repo=mac-setup&hide_border=false&border_radius=20&bg_color=135,1e1b4b,312e81&border_color=4338ca&title_color=c7d2fe&text_color=e0e7ff&icon_color=a78bfa
+          path: profile/pin-mac-setup-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin mac-setup (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=bseunig&repo=mac-setup&hide_border=false&border_radius=20&bg_color=135,eef2ff,f5f3ff&border_color=c7d2fe&title_color=4338ca&text_color=1e1b4b&icon_color=7c3aed
+          path: profile/pin-mac-setup-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git commit -m "Update README cards" || exit 0
+          git push
