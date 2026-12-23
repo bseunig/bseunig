@@ -1,4 +1,4 @@
-# Passe NAME, TAGLINE und STACK an und führe das Skript erneut aus.
+# Passe NAME, TAGLINE, STACK, LANGUAGES und PROJECTS an und führe das Skript erneut aus.
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
@@ -6,7 +6,12 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 NAME = "Benjamin Seunig"
 TAGLINE = "Fachinformatiker für Systemintegration in Ausbildung"
 STACK = ["macOS", "Windows", "Debian", "Proxmox", "Homebrew", "Git"]
-PROJECT = ("mac-setup", "Homebrew-Grundausstattung für meine Macs, mit Profilen für Arbeit und Privat")
+LANGUAGES = ["Swift", "Shell", "Objective-C++", "C++", "Python"]
+# (Repository, Beschreibung, Hauptsprachen)
+PROJECTS = [
+    ("factorvpn", "Nativer OpenVPN-Client für macOS, der TOTP-Einmalcodes selbst einsetzt", "Swift · C++"),
+    ("mac-setup", "Homebrew-Grundausstattung für meine Macs, mit Profilen für Arbeit und Privat", "Shell"),
+]
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -113,25 +118,25 @@ def header(t):
     return svg(w, h, body, t, cards, f"{NAME} – {TAGLINE}")
 
 
-def stack(t):
+def chips(t, items, title):
     w, h = 1200, 150
     size, pad, gap, ch = 22, 34, 16, 60
-    widths = [len(s) * size * 0.58 + pad * 2 for s in STACK]
-    x = (w - sum(widths) - gap * (len(STACK) - 1)) / 2
+    widths = [len(s) * size * 0.58 + pad * 2 for s in items]
+    x = (w - sum(widths) - gap * (len(items) - 1)) / 2
     cards, labels = [], []
-    for s, cw in zip(STACK, widths):
+    for s, cw in zip(items, widths):
         cards.append((round(x), 45, round(cw), ch, 30))
         labels.append(f'  <text x="{x + cw/2:.0f}" y="{45 + ch/2 + size*0.36:.0f}" text-anchor="middle" font-family="{FONT}" font-size="{size}" font-weight="600" fill="{t["text"]}">{s}</text>')
         x += cw + gap
-    return svg(w, h, "\n".join(labels), t, cards, "Tech-Stack: " + ", ".join(STACK))
+    return svg(w, h, "\n".join(labels), t, cards, f"{title}: " + ", ".join(items))
 
 
-def project(t):
+def project(t, title, desc, langs):
     w, h = 1200, 200
     cards = [(40, 30, 1120, 140, 32)]
-    title, desc = PROJECT
     body = f"""  <text x="90" y="92" font-family="{FONT}" font-size="36" font-weight="700" letter-spacing="-0.5" fill="{t['text']}">{title}</text>
   <text x="90" y="134" font-family="{FONT}" font-size="22" font-weight="500" fill="{t['sub']}">{desc}</text>
+  <text x="1050" y="92" text-anchor="end" font-family="{FONT}" font-size="20" font-weight="600" fill="{t['sub']}">{langs}</text>
   <text x="1110" y="112" text-anchor="end" font-family="{FONT}" font-size="34" font-weight="400" fill="{t['sub']}">↗</text>"""
     return svg(w, h, body, t, cards, f"Projekt {title}: {desc}")
 
@@ -139,5 +144,7 @@ def project(t):
 OUT.mkdir(exist_ok=True)
 for mode, t in THEMES.items():
     (OUT / f"header-{mode}.svg").write_text(header(t), encoding="utf-8")
-    (OUT / f"stack-{mode}.svg").write_text(stack(t), encoding="utf-8")
-    (OUT / f"project-{mode}.svg").write_text(project(t), encoding="utf-8")
+    (OUT / f"stack-{mode}.svg").write_text(chips(t, STACK, "Tech-Stack"), encoding="utf-8")
+    (OUT / f"languages-{mode}.svg").write_text(chips(t, LANGUAGES, "Sprachen"), encoding="utf-8")
+    for name, desc, langs in PROJECTS:
+        (OUT / f"project-{name}-{mode}.svg").write_text(project(t, name, desc, langs), encoding="utf-8")

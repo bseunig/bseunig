@@ -16,14 +16,34 @@
   </picture>
 </p>
 
+### Programmiersprachen
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
+    <img src="./assets/languages-light.svg" alt="Sprachen in meinen Projekten: Swift, Shell, Objective-C++, C++, Python" width="100%">
+  </picture>
+</p>
+
 ### Projekte
 
-<a href="https://github.com/bseunig/mac-setup">
+<p>
+<a href="https://github.com/bseunig/factorvpn">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-dark.svg">
-    <img src="./assets/project-light.svg" alt="mac-setup: Homebrew-Grundausstattung für meine Macs, mit Profilen für Arbeit und Privat" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-factorvpn-dark.svg">
+    <img src="./assets/project-factorvpn-light.svg" alt="factorvpn: Nativer OpenVPN-Client für macOS, der TOTP-Einmalcodes selbst einsetzt" width="100%">
   </picture>
 </a>
+</p>
+
+<p>
+<a href="https://github.com/bseunig/mac-setup">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-mac-setup-dark.svg">
+    <img src="./assets/project-mac-setup-light.svg" alt="mac-setup: Homebrew-Grundausstattung für meine Macs, mit Profilen für Arbeit und Privat" width="100%">
+  </picture>
+</a>
+</p>
 
 ### Auf GitHub
 
