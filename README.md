@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windows und Debian und baue mir Werkzeuge, die mir im Alltag fehlen, zuletzt einen OpenVPN-Client für macOS.
+Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windows und Debian und baue mir mit KI Werkzeuge, die mir im Alltag fehlen, zuletzt einen OpenVPN-Client für macOS.
 
 ### Womit ich arbeite
 
@@ -27,7 +27,7 @@ Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windo
 </a>
 </p>
 
-Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder Anmeldung selbst einen frischen TOTP-Einmalcode ein, das Abtippen aus der Authenticator-App entfällt. Entwickelt mit Unterstützung von Claude Code.
+Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder Anmeldung selbst einen frischen TOTP-Einmalcode ein, das Abtippen aus der Authenticator-App entfällt. Der Code ist vollständig mit Claude entstanden (Vibe Coding).
 
 [Neueste Version laden](https://github.com/bseunig/factorvpn/releases/latest) · [Quellcode](https://github.com/bseunig/factorvpn)
 
@@ -42,7 +42,7 @@ Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder
 
 Homebrew-Grundausstattung für meine Macs, mit getrennten Profilen für Arbeit und Privat. Ein Skript richtet damit einen neuen Rechner ein.
 
-### Programmiersprachen
+### Sprachen in meinen Projekten
 
 <p align="center">
   <picture>
