@@ -4,14 +4,18 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 NAME = "Benjamin Seunig"
-TAGLINE = "Fachinformatiker für Systemintegration in Ausbildung"
+TAGLINE = ("Fachinformatiker für Systemintegration", "in Ausbildung")
 STACK = ["macOS", "Windows", "Debian", "Proxmox", "Homebrew", "Git"]
 LANGUAGES = ["Swift", "Shell", "Objective-C++", "C++", "Python"]
-# (Repository, Beschreibung, Hauptsprachen)
+# (Repository, Hauptsprachen) - die Beschreibung steht als Text in der README
 PROJECTS = [
-    ("factorvpn", "Nativer OpenVPN-Client für macOS, der TOTP-Einmalcodes selbst einsetzt", "Swift · C++"),
-    ("mac-setup", "Homebrew-Grundausstattung für meine Macs, mit Profilen für Arbeit und Privat", "Shell"),
+    ("factorvpn", "Swift · C++"),
+    ("mac-setup", "Shell"),
 ]
+
+# Die Grafiken sind bewusst nur 800 px breit: Auf dem Handy skaliert GitHub sie
+# auf rund 350 px, bei mehr Breite würde die Schrift dort unlesbar klein.
+W = 800
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -111,34 +115,44 @@ def svg(w, h, body, t, cards, title):
 
 
 def header(t):
-    w, h = 1200, 360
-    cards = [(170, 80, 860, 200, 40)]
-    body = f"""  <text x="600" y="178" text-anchor="middle" font-family="{FONT}" font-size="62" font-weight="700" letter-spacing="-1.5" fill="{t['text']}">{NAME}</text>
-  <text x="600" y="228" text-anchor="middle" font-family="{FONT}" font-size="24" font-weight="500" fill="{t['sub']}">{TAGLINE}</text>"""
-    return svg(w, h, body, t, cards, f"{NAME} – {TAGLINE}")
+    w, h = W, 320
+    cards = [(60, 50, 680, 220, 40)]
+    line1, line2 = TAGLINE
+    body = f"""  <text x="400" y="142" text-anchor="middle" font-family="{FONT}" font-size="64" font-weight="700" letter-spacing="-1.5" fill="{t['text']}">{NAME}</text>
+  <text x="400" y="194" text-anchor="middle" font-family="{FONT}" font-size="29" font-weight="500" fill="{t['sub']}">{line1}</text>
+  <text x="400" y="232" text-anchor="middle" font-family="{FONT}" font-size="29" font-weight="500" fill="{t['sub']}">{line2}</text>"""
+    return svg(w, h, body, t, cards, f"{NAME} – {line1} {line2}")
 
 
 def chips(t, items, title):
-    w, h = 1200, 150
-    size, pad, gap, ch = 22, 34, 16, 60
-    widths = [len(s) * size * 0.58 + pad * 2 for s in items]
-    x = (w - sum(widths) - gap * (len(items) - 1)) / 2
+    size, pad, gap, ch, margin = 28, 30, 18, 64, 34
+    rows, used = [[]], 0
+    for s in items:
+        cw = len(s) * size * 0.58 + pad * 2
+        if rows[-1] and used + gap + cw > W - 2 * margin:
+            rows.append([])
+            used = 0
+        used += cw + (gap if rows[-1] else 0)
+        rows[-1].append((s, cw))
+    h = 2 * margin + len(rows) * ch + (len(rows) - 1) * gap
     cards, labels = [], []
-    for s, cw in zip(items, widths):
-        cards.append((round(x), 45, round(cw), ch, 30))
-        labels.append(f'  <text x="{x + cw/2:.0f}" y="{45 + ch/2 + size*0.36:.0f}" text-anchor="middle" font-family="{FONT}" font-size="{size}" font-weight="600" fill="{t["text"]}">{s}</text>')
-        x += cw + gap
-    return svg(w, h, "\n".join(labels), t, cards, f"{title}: " + ", ".join(items))
+    for i, row in enumerate(rows):
+        x = (W - sum(cw for _, cw in row) - gap * (len(row) - 1)) / 2
+        y = margin + i * (ch + gap)
+        for s, cw in row:
+            cards.append((round(x), y, round(cw), ch, 32))
+            labels.append(f'  <text x="{x + cw/2:.0f}" y="{y + ch/2 + size*0.36:.0f}" text-anchor="middle" font-family="{FONT}" font-size="{size}" font-weight="600" fill="{t["text"]}">{s}</text>')
+            x += cw + gap
+    return svg(W, h, "\n".join(labels), t, cards, f"{title}: " + ", ".join(items))
 
 
-def project(t, title, desc, langs):
-    w, h = 1200, 200
-    cards = [(40, 30, 1120, 140, 32)]
-    body = f"""  <text x="90" y="92" font-family="{FONT}" font-size="36" font-weight="700" letter-spacing="-0.5" fill="{t['text']}">{title}</text>
-  <text x="90" y="134" font-family="{FONT}" font-size="22" font-weight="500" fill="{t['sub']}">{desc}</text>
-  <text x="1050" y="92" text-anchor="end" font-family="{FONT}" font-size="20" font-weight="600" fill="{t['sub']}">{langs}</text>
-  <text x="1110" y="112" text-anchor="end" font-family="{FONT}" font-size="34" font-weight="400" fill="{t['sub']}">↗</text>"""
-    return svg(w, h, body, t, cards, f"Projekt {title}: {desc}")
+def project(t, title, langs):
+    w, h = W, 150
+    cards = [(28, 25, 744, 100, 32)]
+    body = f"""  <text x="64" y="89" font-family="{FONT}" font-size="40" font-weight="700" letter-spacing="-0.5" fill="{t['text']}">{title}</text>
+  <text x="680" y="86" text-anchor="end" font-family="{FONT}" font-size="28" font-weight="600" fill="{t['sub']}">{langs}</text>
+  <text x="738" y="88" text-anchor="end" font-family="{FONT}" font-size="38" font-weight="400" fill="{t['sub']}">↗</text>"""
+    return svg(w, h, body, t, cards, f"Projekt {title} ({langs})")
 
 
 OUT.mkdir(exist_ok=True)
@@ -146,5 +160,5 @@ for mode, t in THEMES.items():
     (OUT / f"header-{mode}.svg").write_text(header(t), encoding="utf-8")
     (OUT / f"stack-{mode}.svg").write_text(chips(t, STACK, "Tech-Stack"), encoding="utf-8")
     (OUT / f"languages-{mode}.svg").write_text(chips(t, LANGUAGES, "Sprachen"), encoding="utf-8")
-    for name, desc, langs in PROJECTS:
-        (OUT / f"project-{name}-{mode}.svg").write_text(project(t, name, desc, langs), encoding="utf-8")
+    for name, langs in PROJECTS:
+        (OUT / f"project-{name}-{mode}.svg").write_text(project(t, name, langs), encoding="utf-8")
