@@ -42,15 +42,6 @@ Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder
 
 Homebrew-Grundausstattung für meine Macs, mit getrennten Profilen für Arbeit und Privat. Ein Skript richtet damit einen neuen Rechner ein.
 
-### Sprachen in meinen Projekten
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
-    <img src="./assets/languages-light.svg" alt="Sprachen in meinen Projekten: Swift, Shell, Objective-C++, C++, Python" width="100%">
-  </picture>
-</p>
-
 ### Website
 
 [benjaminseunig.de](https://benjaminseunig.de)

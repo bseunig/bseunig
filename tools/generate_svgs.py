@@ -1,4 +1,4 @@
-# Passe NAME, TAGLINE, STACK, LANGUAGES und PROJECTS an und führe das Skript erneut aus.
+# Passe NAME, TAGLINE, STACK und PROJECTS an und führe das Skript erneut aus.
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
@@ -6,7 +6,6 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 NAME = "Benjamin Seunig"
 TAGLINE = ("Fachinformatiker für Systemintegration", "in Ausbildung")
 STACK = ["macOS", "Windows", "Debian", "Proxmox", "Homebrew", "Git"]
-LANGUAGES = ["Swift", "Shell", "Objective-C++", "C++", "Python"]
 # (Repository, Hauptsprachen) - die Beschreibung steht als Text in der README
 PROJECTS = [
     ("factorvpn", "Swift · C++"),
@@ -159,6 +158,5 @@ OUT.mkdir(exist_ok=True)
 for mode, t in THEMES.items():
     (OUT / f"header-{mode}.svg").write_text(header(t), encoding="utf-8")
     (OUT / f"stack-{mode}.svg").write_text(chips(t, STACK, "Tech-Stack"), encoding="utf-8")
-    (OUT / f"languages-{mode}.svg").write_text(chips(t, LANGUAGES, "Sprachen"), encoding="utf-8")
     for name, langs in PROJECTS:
         (OUT / f"project-{name}-{mode}.svg").write_text(project(t, name, langs), encoding="utf-8")
