@@ -109,8 +109,9 @@ def glass_layers(t, w, h, cards):
   {panes}"""
 
 
-def svg(w, h, body, t, cards, title):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{title}">
+def svg(w, h, body, t, cards, title, gap=0):
+    # gap: durchsichtiger Rand unten, hält gestapelte Karten auf Abstand
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h + gap}" width="{w}" height="{h + gap}" role="img" aria-label="{title}">
   <title>{title}</title>{STYLE}{defs(t, w, h, cards)}
   <clipPath id="frame"><rect width="{w}" height="{h}" rx="28"/></clipPath>
   <g clip-path="url(#frame)">{glass_layers(t, w, h, cards)}
@@ -157,7 +158,7 @@ def project(t, title, langs, desc):
   <text x="740" y="90" text-anchor="end" font-family="{FONT}" font-size="28" font-weight="600" fill="{t['sub']}">{langs}</text>
   <text x="60" y="147" font-family="{FONT}" font-size="30" font-weight="500" fill="{t['sub']}">{desc[0]}</text>
   <text x="60" y="188" font-family="{FONT}" font-size="30" font-weight="500" fill="{t['sub']}">{desc[1]}</text>"""
-    return svg(w, h, body, t, cards, f"{title} ({langs}): {' '.join(desc)}")
+    return svg(w, h, body, t, cards, f"{title} ({langs}): {' '.join(desc)}", gap=8)
 
 
 OUT.mkdir(exist_ok=True)
