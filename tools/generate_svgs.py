@@ -117,11 +117,22 @@ def header(t):
     return svg(w, h, body, t, cards, f"{NAME} – {TAGLINE}")
 
 
+def text_width(s, size):
+    # Geschätzte Breite fetter Systemschrift, damit alle Felder gleich viel Rand haben
+    def em(c):
+        if c in "mwMW":
+            return 0.87
+        if c in "ilIjtfr":
+            return 0.33
+        return 0.69 if c.isupper() else 0.58
+    return sum(em(c) for c in s) * size
+
+
 def chips(t, items, title):
-    size, pad, gap, ch, margin = 25, 15, 9, 54, 24
+    size, pad, gap, ch, margin = 25, 14, 9, 54, 20
     rows, used = [[]], 0
     for s in items:
-        cw = len(s) * size * 0.58 + pad * 2
+        cw = text_width(s, size) + pad * 2
         if rows[-1] and used + gap + cw > W - 2 * margin:
             rows.append([])
             used = 0
