@@ -23,16 +23,16 @@ FactorVPN, Simple Mirror und Nachglühen sind vollständig mit Claude entwickelt
 <p align="center">
   <a href="https://github.com/bseunig/factorvpn"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-factorvpn-dark.svg">
-    <img src="./assets/project-factorvpn-light.svg" alt="FactorVPN (Swift · C++): OpenVPN-Client für macOS, der TOTP-Codes bei jeder Anmeldung selbst einsetzt" width="415"></picture></a>
+    <img src="./assets/project-factorvpn-light.svg" alt="FactorVPN (Swift · C++): OpenVPN-Client für macOS, der TOTP-Codes bei jeder Anmeldung selbst einsetzt" width="420"></picture></a>
   <a href="https://github.com/bseunig/simplemirror"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-simplemirror-dark.svg">
-    <img src="./assets/project-simplemirror-light.svg" alt="Simple Mirror (Kotlin): Android-App für Spiegeleffekte und Foto-Collagen, ganz ohne Internetzugriff" width="415"></picture></a>
+    <img src="./assets/project-simplemirror-light.svg" alt="Simple Mirror (Kotlin): Android-App für Spiegeleffekte und Foto-Collagen, ganz ohne Internetzugriff" width="420"></picture></a>
   <a href="https://github.com/bseunig/gradient-wallpaper"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-gradient-wallpaper-dark.svg">
-    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Nachglühen (JavaScript): Erzeugt leuchtende Farbverlauf-Wallpaper direkt im Browser" width="415"></picture></a>
+    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Nachglühen (JavaScript): Erzeugt leuchtende Farbverlauf-Wallpaper direkt im Browser" width="420"></picture></a>
   <a href="https://github.com/bseunig/mac-setup"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-mac-setup-dark.svg">
-    <img src="./assets/project-mac-setup-light.svg" alt="mac-setup (Shell): Homebrew-Grundausstattung für meine Macs, getrennt nach Arbeit und Privat" width="415"></picture></a>
+    <img src="./assets/project-mac-setup-light.svg" alt="mac-setup (Shell): Homebrew-Grundausstattung für meine Macs, getrennt nach Arbeit und Privat" width="420"></picture></a>
 </p>
 
 **Direkt ausprobieren:** [FactorVPN laden](https://github.com/bseunig/factorvpn/releases/latest) · [Simple Mirror laden](https://github.com/bseunig/simplemirror/releases/latest) · [Nachglühen öffnen](https://wallpaper.seunig.dev)
