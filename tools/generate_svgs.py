@@ -10,7 +10,7 @@ STACK = ["macOS", "Windows", "Debian", "Proxmox", "Homebrew", "Git"]
 PROJECTS = [
     ("factorvpn", "FactorVPN", "Swift · C++"),
     ("simplemirror", "Simple Mirror", "Kotlin"),
-    ("gradient-wallpaper", "Gradient Wallpaper", "JavaScript"),
+    ("gradient-wallpaper", "Nachglühen", "JavaScript"),
     ("mac-setup", "mac-setup", "Shell"),
 ]
 

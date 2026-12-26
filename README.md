@@ -18,7 +18,7 @@ Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windo
 
 ### Projekte
 
-FactorVPN, Simple Mirror und Gradient Wallpaper sind vollständig mit Claude entwickelt (Vibe Coding).
+FactorVPN, Simple Mirror und Nachglühen sind vollständig mit Claude entwickelt (Vibe Coding).
 
 <p>
 <a href="https://github.com/bseunig/factorvpn">
@@ -50,12 +50,12 @@ Android-App für Spiegeleffekte und Foto-Collagen, ab Android 13. Alles läuft l
 <a href="https://github.com/bseunig/gradient-wallpaper">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-gradient-wallpaper-dark.svg">
-    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Gradient Wallpaper (JavaScript)" width="100%">
+    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Nachglühen (JavaScript)" width="100%">
   </picture>
 </a>
 </p>
 
-Erzeugt leuchtende Farbverlauf-Wallpaper direkt im Browser und exportiert sie passend für Desktop, Smartphone und Tablet. Ohne Login und ohne Uploads.
+Wallpaper-Generator, der leuchtende Farbverläufe direkt im Browser erzeugt. Export passend für Desktop, Smartphone und Tablet, ohne Login und ohne Uploads.
 
 [Im Browser ausprobieren](https://wallpaper.seunig.dev) · [Quellcode](https://github.com/bseunig/gradient-wallpaper)
 
