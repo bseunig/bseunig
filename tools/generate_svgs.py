@@ -18,9 +18,9 @@ PROJECTS = [
      ("Homebrew-Grundausstattung für meine Macs,", "getrennt nach Arbeit und Privat")),
 ]
 
-# Alle Grafiken sind 800 Einheiten breit. Die README zeigt die Projektkarten mit 400 px
-# (am PC zwei nebeneinander, auf dem Handy untereinander) und den Stack mit 480 px an.
-# Schriftgrößen unter 26 wären auf dem Handy kaum noch lesbar.
+# Alle Grafiken sind 800 Einheiten breit. Header und Stack füllen in der README die ganze
+# Breite, die Projektkarten je die Hälfte (auf dem Handy untereinander).
+# Schriftgrößen unter 25 wären auf dem Handy kaum noch lesbar.
 W = 800
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
@@ -110,15 +110,15 @@ def svg(w, h, body, t, cards, title, gap=0):
 
 
 def header(t):
-    w, h = W, 190
-    cards = [(40, 26, 720, 138, 34)]
-    body = f"""  <text x="400" y="97" text-anchor="middle" font-family="{FONT}" font-size="54" font-weight="700" letter-spacing="-1.5" fill="{t['text']}">{NAME}</text>
-  <text x="400" y="138" text-anchor="middle" font-family="{FONT}" font-size="26" font-weight="500" fill="{t['sub']}">{TAGLINE}</text>"""
+    w, h = W, 136
+    cards = [(24, 16, 752, 104, 30)]
+    body = f"""  <text x="400" y="66" text-anchor="middle" font-family="{FONT}" font-size="42" font-weight="700" letter-spacing="-1" fill="{t['text']}">{NAME}</text>
+  <text x="400" y="101" text-anchor="middle" font-family="{FONT}" font-size="25" font-weight="500" fill="{t['sub']}">{TAGLINE}</text>"""
     return svg(w, h, body, t, cards, f"{NAME} – {TAGLINE}")
 
 
 def chips(t, items, title):
-    size, pad, gap, ch, margin = 28, 30, 18, 64, 34
+    size, pad, gap, ch, margin = 25, 15, 9, 54, 24
     rows, used = [[]], 0
     for s in items:
         cw = len(s) * size * 0.58 + pad * 2
@@ -133,7 +133,7 @@ def chips(t, items, title):
         x = (W - sum(cw for _, cw in row) - gap * (len(row) - 1)) / 2
         y = margin + i * (ch + gap)
         for s, cw in row:
-            cards.append((round(x), y, round(cw), ch, 32))
+            cards.append((round(x), y, round(cw), ch, ch // 2))
             labels.append(f'  <text x="{x + cw/2:.0f}" y="{y + ch/2 + size*0.36:.0f}" text-anchor="middle" font-family="{FONT}" font-size="{size}" font-weight="600" fill="{t["text"]}">{s}</text>')
             x += cw + gap
     return svg(W, h, "\n".join(labels), t, cards, f"{title}: " + ", ".join(items))

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 190" width="800" height="190" role="img" aria-label="Benjamin Seunig – Fachinformatiker für Systemintegration in Ausbildung">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 136" width="800" height="136" role="img" aria-label="Benjamin Seunig – Fachinformatiker für Systemintegration in Ausbildung">
   <title>Benjamin Seunig – Fachinformatiker für Systemintegration in Ausbildung</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -16,27 +16,27 @@
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="45"/></filter>
     <filter id="frost" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="64"/></filter>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
-    <clipPath id="cards"><rect x="40" y="26" width="720" height="138" rx="34"/></clipPath>
+    <clipPath id="cards"><rect x="24" y="16" width="752" height="104" rx="30"/></clipPath>
     
     <g id="blobs" opacity="0.75">
-      <circle cx="144" cy="66" r="176" fill="#818cf8"/>
-      <circle cx="496" cy="38" r="160" fill="#a78bfa"/>
-      <circle cx="360" cy="180" r="160" fill="#60a5fa"/>
-      <circle cx="704" cy="152" r="144" fill="#f0abfc"/>
+      <circle cx="144" cy="48" r="176" fill="#818cf8"/>
+      <circle cx="496" cy="27" r="160" fill="#a78bfa"/>
+      <circle cx="360" cy="129" r="160" fill="#60a5fa"/>
+      <circle cx="704" cy="109" r="144" fill="#f0abfc"/>
     </g>
   </defs>
-  <clipPath id="frame"><rect width="800" height="190" rx="28"/></clipPath>
+  <clipPath id="frame"><rect width="800" height="136" rx="28"/></clipPath>
   <g clip-path="url(#frame)">
-  <rect width="800" height="190" fill="url(#bg)"/>
+  <rect width="800" height="136" fill="url(#bg)"/>
   <use href="#blobs" filter="url(#soft)"/>
-  <rect x="40" y="40" width="720" height="138" rx="34" fill="#000" opacity="0.12" filter="url(#shadow)"/>
+  <rect x="24" y="30" width="752" height="104" rx="30" fill="#000" opacity="0.12" filter="url(#shadow)"/>
   <g clip-path="url(#cards)">
-    <rect width="800" height="190" fill="url(#bg)"/>
+    <rect width="800" height="136" fill="url(#bg)"/>
     <use href="#blobs" filter="url(#frost)"/>
-    <rect width="800" height="190" fill="#ffffff" opacity="0.38"/>
+    <rect width="800" height="136" fill="#ffffff" opacity="0.38"/>
   </g>
-  <rect x="40" y="26" width="720" height="138" rx="34" fill="url(#shine)"/><rect x="40.75" y="26.75" width="718.5" height="136.5" rx="34" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-  <text x="400" y="97" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5" fill="#1e1b4b">Benjamin Seunig</text>
-  <text x="400" y="138" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="500" fill="#4338ca">Fachinformatiker für Systemintegration in Ausbildung</text>
+  <rect x="24" y="16" width="752" height="104" rx="30" fill="url(#shine)"/><rect x="24.75" y="16.75" width="750.5" height="102.5" rx="30" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <text x="400" y="66" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1" fill="#1e1b4b">Benjamin Seunig</text>
+  <text x="400" y="101" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#4338ca">Fachinformatiker für Systemintegration in Ausbildung</text>
   </g>
 </svg>
