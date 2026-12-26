@@ -12,7 +12,7 @@ Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windo
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-    <img src="./assets/stack-light.svg" alt="Womit ich arbeite: macOS, Windows, Debian, Proxmox, Homebrew, Git" width="100%">
+    <img src="./assets/stack-light.svg" alt="Womit ich arbeite: macOS, Windows, Debian, Proxmox, Homebrew, Git" width="480">
   </picture>
 </p>
 
@@ -20,56 +20,23 @@ Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windo
 
 FactorVPN, Simple Mirror und Nachglühen sind vollständig mit Claude entwickelt (Vibe Coding).
 
-<p>
-<a href="https://github.com/bseunig/factorvpn">
-  <picture>
+<p align="center">
+  <a href="https://github.com/bseunig/factorvpn"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-factorvpn-dark.svg">
-    <img src="./assets/project-factorvpn-light.svg" alt="FactorVPN (Swift, C++)" width="100%">
-  </picture>
-</a>
-</p>
-
-Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder Anmeldung selbst einen frischen TOTP-Einmalcode ein, das Abtippen aus der Authenticator-App entfällt.
-
-[Neueste Version laden](https://github.com/bseunig/factorvpn/releases/latest) · [Quellcode](https://github.com/bseunig/factorvpn)
-
-<p>
-<a href="https://github.com/bseunig/simplemirror">
-  <picture>
+    <img src="./assets/project-factorvpn-light.svg" alt="FactorVPN (Swift · C++): OpenVPN-Client für macOS, der TOTP-Codes bei jeder Anmeldung selbst einsetzt" width="400">
+  </picture></a>
+  <a href="https://github.com/bseunig/simplemirror"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-simplemirror-dark.svg">
-    <img src="./assets/project-simplemirror-light.svg" alt="Simple Mirror (Kotlin)" width="100%">
-  </picture>
-</a>
-</p>
-
-Android-App für Spiegeleffekte und Foto-Collagen, ab Android 13. Alles läuft lokal auf dem Gerät, die App hat keine Internet-Berechtigung.
-
-[Neueste Version laden](https://github.com/bseunig/simplemirror/releases/latest) · [Quellcode](https://github.com/bseunig/simplemirror)
-
-<p>
-<a href="https://github.com/bseunig/gradient-wallpaper">
-  <picture>
+    <img src="./assets/project-simplemirror-light.svg" alt="Simple Mirror (Kotlin): Android-App für Spiegeleffekte und Foto-Collagen, ganz ohne Internetzugriff" width="400">
+  </picture></a>
+  <a href="https://github.com/bseunig/gradient-wallpaper"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-gradient-wallpaper-dark.svg">
-    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Nachglühen (JavaScript)" width="100%">
-  </picture>
-</a>
-</p>
-
-Wallpaper-Generator, der leuchtende Farbverläufe direkt im Browser erzeugt. Export passend für Desktop, Smartphone und Tablet, ohne Login und ohne Uploads.
-
-[Im Browser ausprobieren](https://wallpaper.seunig.dev) · [Quellcode](https://github.com/bseunig/gradient-wallpaper)
-
-<p>
-<a href="https://github.com/bseunig/mac-setup">
-  <picture>
+    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Nachglühen (JavaScript): Erzeugt leuchtende Farbverlauf-Wallpaper direkt im Browser" width="400">
+  </picture></a>
+  <a href="https://github.com/bseunig/mac-setup"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-mac-setup-dark.svg">
-    <img src="./assets/project-mac-setup-light.svg" alt="mac-setup (Shell)" width="100%">
-  </picture>
-</a>
+    <img src="./assets/project-mac-setup-light.svg" alt="mac-setup (Shell): Homebrew-Grundausstattung für meine Macs, getrennt nach Arbeit und Privat" width="400">
+  </picture></a>
 </p>
 
-Homebrew-Grundausstattung für meine Macs, mit getrennten Profilen für Arbeit und Privat. Ein Skript richtet damit einen neuen Rechner ein.
-
-### Website
-
-[benjaminseunig.de](https://benjaminseunig.de)
+**Direkt ausprobieren:** [FactorVPN laden](https://github.com/bseunig/factorvpn/releases/latest) · [Simple Mirror laden](https://github.com/bseunig/simplemirror/releases/latest) · [Nachglühen öffnen](https://wallpaper.seunig.dev)

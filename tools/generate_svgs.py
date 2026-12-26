@@ -4,18 +4,23 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 NAME = "Benjamin Seunig"
-TAGLINE = ("Fachinformatiker für Systemintegration", "in Ausbildung")
+TAGLINE = "Fachinformatiker für Systemintegration in Ausbildung"
 STACK = ["macOS", "Windows", "Debian", "Proxmox", "Homebrew", "Git"]
-# (Repository, Anzeigename, Hauptsprachen) - die Beschreibung steht als Text in der README
+# (Repository, Anzeigename, Hauptsprachen, zwei Zeilen Beschreibung mit je höchstens 42 Zeichen)
 PROJECTS = [
-    ("factorvpn", "FactorVPN", "Swift · C++"),
-    ("simplemirror", "Simple Mirror", "Kotlin"),
-    ("gradient-wallpaper", "Nachglühen", "JavaScript"),
-    ("mac-setup", "mac-setup", "Shell"),
+    ("factorvpn", "FactorVPN", "Swift · C++",
+     ("OpenVPN-Client für macOS, der TOTP-Codes", "bei jeder Anmeldung selbst einsetzt")),
+    ("simplemirror", "Simple Mirror", "Kotlin",
+     ("Android-App für Spiegeleffekte und", "Foto-Collagen, ganz ohne Internetzugriff")),
+    ("gradient-wallpaper", "Nachglühen", "JavaScript",
+     ("Erzeugt leuchtende Farbverlauf-Wallpaper", "direkt im Browser")),
+    ("mac-setup", "mac-setup", "Shell",
+     ("Homebrew-Grundausstattung für meine Macs,", "getrennt nach Arbeit und Privat")),
 ]
 
-# Die Grafiken sind bewusst nur 800 px breit: Auf dem Handy skaliert GitHub sie
-# auf rund 350 px, bei mehr Breite würde die Schrift dort unlesbar klein.
+# Alle Grafiken sind 800 Einheiten breit. Die README zeigt die Projektkarten mit 400 px
+# (am PC zwei nebeneinander, auf dem Handy untereinander) und den Stack mit 480 px an.
+# Schriftgrößen unter 26 wären auf dem Handy kaum noch lesbar.
 W = 800
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
@@ -116,13 +121,11 @@ def svg(w, h, body, t, cards, title):
 
 
 def header(t):
-    w, h = W, 320
-    cards = [(60, 50, 680, 220, 40)]
-    line1, line2 = TAGLINE
-    body = f"""  <text x="400" y="142" text-anchor="middle" font-family="{FONT}" font-size="64" font-weight="700" letter-spacing="-1.5" fill="{t['text']}">{NAME}</text>
-  <text x="400" y="194" text-anchor="middle" font-family="{FONT}" font-size="29" font-weight="500" fill="{t['sub']}">{line1}</text>
-  <text x="400" y="232" text-anchor="middle" font-family="{FONT}" font-size="29" font-weight="500" fill="{t['sub']}">{line2}</text>"""
-    return svg(w, h, body, t, cards, f"{NAME} – {line1} {line2}")
+    w, h = W, 190
+    cards = [(40, 26, 720, 138, 34)]
+    body = f"""  <text x="400" y="97" text-anchor="middle" font-family="{FONT}" font-size="54" font-weight="700" letter-spacing="-1.5" fill="{t['text']}">{NAME}</text>
+  <text x="400" y="138" text-anchor="middle" font-family="{FONT}" font-size="26" font-weight="500" fill="{t['sub']}">{TAGLINE}</text>"""
+    return svg(w, h, body, t, cards, f"{NAME} – {TAGLINE}")
 
 
 def chips(t, items, title):
@@ -147,18 +150,19 @@ def chips(t, items, title):
     return svg(W, h, "\n".join(labels), t, cards, f"{title}: " + ", ".join(items))
 
 
-def project(t, title, langs):
-    w, h = W, 150
-    cards = [(28, 25, 744, 100, 32)]
-    body = f"""  <text x="64" y="89" font-family="{FONT}" font-size="40" font-weight="700" letter-spacing="-0.5" fill="{t['text']}">{title}</text>
-  <text x="680" y="86" text-anchor="end" font-family="{FONT}" font-size="28" font-weight="600" fill="{t['sub']}">{langs}</text>
-  <text x="738" y="88" text-anchor="end" font-family="{FONT}" font-size="38" font-weight="400" fill="{t['sub']}">↗</text>"""
-    return svg(w, h, body, t, cards, f"Projekt {title} ({langs})")
+def project(t, title, langs, desc):
+    w, h = W, 250
+    cards = [(24, 22, 752, 206, 34)]
+    body = f"""  <text x="60" y="92" font-family="{FONT}" font-size="44" font-weight="700" letter-spacing="-0.5" fill="{t['text']}">{title}</text>
+  <text x="740" y="90" text-anchor="end" font-family="{FONT}" font-size="28" font-weight="600" fill="{t['sub']}">{langs}</text>
+  <text x="60" y="147" font-family="{FONT}" font-size="30" font-weight="500" fill="{t['sub']}">{desc[0]}</text>
+  <text x="60" y="188" font-family="{FONT}" font-size="30" font-weight="500" fill="{t['sub']}">{desc[1]}</text>"""
+    return svg(w, h, body, t, cards, f"{title} ({langs}): {' '.join(desc)}")
 
 
 OUT.mkdir(exist_ok=True)
 for mode, t in THEMES.items():
     (OUT / f"header-{mode}.svg").write_text(header(t), encoding="utf-8")
     (OUT / f"stack-{mode}.svg").write_text(chips(t, STACK, "Tech-Stack"), encoding="utf-8")
-    for repo, name, langs in PROJECTS:
-        (OUT / f"project-{repo}-{mode}.svg").write_text(project(t, name, langs), encoding="utf-8")
+    for repo, name, langs, desc in PROJECTS:
+        (OUT / f"project-{repo}-{mode}.svg").write_text(project(t, name, langs, desc), encoding="utf-8")
