@@ -40,20 +40,8 @@ THEMES = {
     ),
 }
 
-STYLE = """
-  <style>
-    .b { transform-box: fill-box; transform-origin: center; animation-timing-function: ease-in-out;
-         animation-iteration-count: infinite; animation-direction: alternate; }
-    .b1 { animation-name: m1; animation-duration: 18s; }
-    .b2 { animation-name: m2; animation-duration: 22s; }
-    .b3 { animation-name: m3; animation-duration: 26s; }
-    .b4 { animation-name: m4; animation-duration: 20s; }
-    @keyframes m1 { to { transform: translate(180px, 60px) scale(1.15); } }
-    @keyframes m2 { to { transform: translate(-160px, -40px) scale(0.9); } }
-    @keyframes m3 { to { transform: translate(120px, -70px) scale(1.2); } }
-    @keyframes m4 { to { transform: translate(-140px, 50px) scale(1.1); } }
-    @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
-  </style>"""
+# Bewusst ohne Animation: Bewegte Flächen unter einem Weichzeichner muss der Browser in jedem
+# Einzelbild neu berechnen. Das kostete dauerhaft mehrere CPU-Kerne.
 
 
 def defs(t, w, h, cards):
@@ -61,10 +49,10 @@ def defs(t, w, h, cards):
     s = max(h, 320)
     blobs = f"""
     <g id="blobs" opacity="{t['blob_op']}">
-      <circle class="b b1" cx="{w*0.18:.0f}" cy="{h*0.35:.0f}" r="{s*0.55:.0f}" fill="{c[0]}"/>
-      <circle class="b b2" cx="{w*0.62:.0f}" cy="{h*0.2:.0f}" r="{s*0.5:.0f}" fill="{c[1]}"/>
-      <circle class="b b3" cx="{w*0.45:.0f}" cy="{h*0.95:.0f}" r="{s*0.5:.0f}" fill="{c[2]}"/>
-      <circle class="b b4" cx="{w*0.88:.0f}" cy="{h*0.8:.0f}" r="{s*0.45:.0f}" fill="{c[3]}"/>
+      <circle cx="{w*0.18:.0f}" cy="{h*0.35:.0f}" r="{s*0.55:.0f}" fill="{c[0]}"/>
+      <circle cx="{w*0.62:.0f}" cy="{h*0.2:.0f}" r="{s*0.5:.0f}" fill="{c[1]}"/>
+      <circle cx="{w*0.45:.0f}" cy="{h*0.95:.0f}" r="{s*0.5:.0f}" fill="{c[2]}"/>
+      <circle cx="{w*0.88:.0f}" cy="{h*0.8:.0f}" r="{s*0.45:.0f}" fill="{c[3]}"/>
     </g>"""
     clip = "".join(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="{r}"/>' for x, y, cw, ch, r in cards)
     return f"""
@@ -112,7 +100,7 @@ def glass_layers(t, w, h, cards):
 def svg(w, h, body, t, cards, title, gap=0):
     # gap: durchsichtiger Rand unten, hält gestapelte Karten auf Abstand
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h + gap}" width="{w}" height="{h + gap}" role="img" aria-label="{title}">
-  <title>{title}</title>{STYLE}{defs(t, w, h, cards)}
+  <title>{title}</title>{defs(t, w, h, cards)}
   <clipPath id="frame"><rect width="{w}" height="{h}" rx="28"/></clipPath>
   <g clip-path="url(#frame)">{glass_layers(t, w, h, cards)}
 {body}

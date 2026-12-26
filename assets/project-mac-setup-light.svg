@@ -1,18 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 258" width="800" height="258" role="img" aria-label="mac-setup (Shell): Homebrew-Grundausstattung für meine Macs, getrennt nach Arbeit und Privat">
   <title>mac-setup (Shell): Homebrew-Grundausstattung für meine Macs, getrennt nach Arbeit und Privat</title>
-  <style>
-    .b { transform-box: fill-box; transform-origin: center; animation-timing-function: ease-in-out;
-         animation-iteration-count: infinite; animation-direction: alternate; }
-    .b1 { animation-name: m1; animation-duration: 18s; }
-    .b2 { animation-name: m2; animation-duration: 22s; }
-    .b3 { animation-name: m3; animation-duration: 26s; }
-    .b4 { animation-name: m4; animation-duration: 20s; }
-    @keyframes m1 { to { transform: translate(180px, 60px) scale(1.15); } }
-    @keyframes m2 { to { transform: translate(-160px, -40px) scale(0.9); } }
-    @keyframes m3 { to { transform: translate(120px, -70px) scale(1.2); } }
-    @keyframes m4 { to { transform: translate(-140px, 50px) scale(1.1); } }
-    @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
-  </style>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#eef0fc"/><stop offset="1" stop-color="#e4e2fb"/>
@@ -32,10 +19,10 @@
     <clipPath id="cards"><rect x="24" y="22" width="752" height="206" rx="34"/></clipPath>
     
     <g id="blobs" opacity="0.75">
-      <circle class="b b1" cx="144" cy="88" r="176" fill="#818cf8"/>
-      <circle class="b b2" cx="496" cy="50" r="160" fill="#a78bfa"/>
-      <circle class="b b3" cx="360" cy="238" r="160" fill="#60a5fa"/>
-      <circle class="b b4" cx="704" cy="200" r="144" fill="#f0abfc"/>
+      <circle cx="144" cy="88" r="176" fill="#818cf8"/>
+      <circle cx="496" cy="50" r="160" fill="#a78bfa"/>
+      <circle cx="360" cy="238" r="160" fill="#60a5fa"/>
+      <circle cx="704" cy="200" r="144" fill="#f0abfc"/>
     </g>
   </defs>
   <clipPath id="frame"><rect width="800" height="250" rx="28"/></clipPath>

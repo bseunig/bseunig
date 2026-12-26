@@ -1,18 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 214" width="800" height="214" role="img" aria-label="Tech-Stack: macOS, Windows, Debian, Proxmox, Homebrew, Git">
   <title>Tech-Stack: macOS, Windows, Debian, Proxmox, Homebrew, Git</title>
-  <style>
-    .b { transform-box: fill-box; transform-origin: center; animation-timing-function: ease-in-out;
-         animation-iteration-count: infinite; animation-direction: alternate; }
-    .b1 { animation-name: m1; animation-duration: 18s; }
-    .b2 { animation-name: m2; animation-duration: 22s; }
-    .b3 { animation-name: m3; animation-duration: 26s; }
-    .b4 { animation-name: m4; animation-duration: 20s; }
-    @keyframes m1 { to { transform: translate(180px, 60px) scale(1.15); } }
-    @keyframes m2 { to { transform: translate(-160px, -40px) scale(0.9); } }
-    @keyframes m3 { to { transform: translate(120px, -70px) scale(1.2); } }
-    @keyframes m4 { to { transform: translate(-140px, 50px) scale(1.1); } }
-    @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
-  </style>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0a0f2e"/><stop offset="1" stop-color="#161047"/>
@@ -32,10 +19,10 @@
     <clipPath id="cards"><rect x="50" y="34" width="141" height="64" rx="32"/><rect x="209" y="34" width="174" height="64" rx="32"/><rect x="401" y="34" width="157" height="64" rx="32"/><rect x="576" y="34" width="174" height="64" rx="32"/><rect x="242" y="116" width="190" height="64" rx="32"/><rect x="450" y="116" width="109" height="64" rx="32"/></clipPath>
     
     <g id="blobs" opacity="0.85">
-      <circle class="b b1" cx="144" cy="75" r="176" fill="#4f46e5"/>
-      <circle class="b b2" cx="496" cy="43" r="160" fill="#7c3aed"/>
-      <circle class="b b3" cx="360" cy="203" r="160" fill="#2563eb"/>
-      <circle class="b b4" cx="704" cy="171" r="144" fill="#c026d3"/>
+      <circle cx="144" cy="75" r="176" fill="#4f46e5"/>
+      <circle cx="496" cy="43" r="160" fill="#7c3aed"/>
+      <circle cx="360" cy="203" r="160" fill="#2563eb"/>
+      <circle cx="704" cy="171" r="144" fill="#c026d3"/>
     </g>
   </defs>
   <clipPath id="frame"><rect width="800" height="214" rx="28"/></clipPath>
