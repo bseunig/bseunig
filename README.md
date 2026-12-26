@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windows und Debian und baue mir mit KI Werkzeuge, die mir im Alltag fehlen, zuletzt einen OpenVPN-Client für macOS.
+Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windows und Debian und baue mir mit KI Werkzeuge, die mir im Alltag fehlen: einen VPN-Client für macOS, eine Foto-App für Android und einen Wallpaper-Generator für den Browser.
 
 ### Womit ich arbeite
 
@@ -18,18 +18,46 @@ Angehender Fachinformatiker für Systemintegration. Ich arbeite mit macOS, Windo
 
 ### Projekte
 
+FactorVPN, Simple Mirror und Gradient Wallpaper sind vollständig mit Claude entwickelt (Vibe Coding).
+
 <p>
 <a href="https://github.com/bseunig/factorvpn">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-factorvpn-dark.svg">
-    <img src="./assets/project-factorvpn-light.svg" alt="factorvpn (Swift, C++)" width="100%">
+    <img src="./assets/project-factorvpn-light.svg" alt="FactorVPN (Swift, C++)" width="100%">
   </picture>
 </a>
 </p>
 
-Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder Anmeldung selbst einen frischen TOTP-Einmalcode ein, das Abtippen aus der Authenticator-App entfällt. Der Code ist vollständig mit Claude entstanden (Vibe Coding).
+Nativer OpenVPN-Client für macOS 27 auf Macs mit Apple-Chip. Er setzt bei jeder Anmeldung selbst einen frischen TOTP-Einmalcode ein, das Abtippen aus der Authenticator-App entfällt.
 
 [Neueste Version laden](https://github.com/bseunig/factorvpn/releases/latest) · [Quellcode](https://github.com/bseunig/factorvpn)
+
+<p>
+<a href="https://github.com/bseunig/simplemirror">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-simplemirror-dark.svg">
+    <img src="./assets/project-simplemirror-light.svg" alt="Simple Mirror (Kotlin)" width="100%">
+  </picture>
+</a>
+</p>
+
+Android-App für Spiegeleffekte und Foto-Collagen, ab Android 13. Alles läuft lokal auf dem Gerät, die App hat keine Internet-Berechtigung.
+
+[Neueste Version laden](https://github.com/bseunig/simplemirror/releases/latest) · [Quellcode](https://github.com/bseunig/simplemirror)
+
+<p>
+<a href="https://github.com/bseunig/gradient-wallpaper">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-gradient-wallpaper-dark.svg">
+    <img src="./assets/project-gradient-wallpaper-light.svg" alt="Gradient Wallpaper (JavaScript)" width="100%">
+  </picture>
+</a>
+</p>
+
+Erzeugt leuchtende Farbverlauf-Wallpaper direkt im Browser und exportiert sie passend für Desktop, Smartphone und Tablet. Ohne Login und ohne Uploads.
+
+[Im Browser ausprobieren](https://wallpaper.seunig.dev) · [Quellcode](https://github.com/bseunig/gradient-wallpaper)
 
 <p>
 <a href="https://github.com/bseunig/mac-setup">

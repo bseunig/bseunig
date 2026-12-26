@@ -6,10 +6,12 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 NAME = "Benjamin Seunig"
 TAGLINE = ("Fachinformatiker für Systemintegration", "in Ausbildung")
 STACK = ["macOS", "Windows", "Debian", "Proxmox", "Homebrew", "Git"]
-# (Repository, Hauptsprachen) - die Beschreibung steht als Text in der README
+# (Repository, Anzeigename, Hauptsprachen) - die Beschreibung steht als Text in der README
 PROJECTS = [
-    ("factorvpn", "Swift · C++"),
-    ("mac-setup", "Shell"),
+    ("factorvpn", "FactorVPN", "Swift · C++"),
+    ("simplemirror", "Simple Mirror", "Kotlin"),
+    ("gradient-wallpaper", "Gradient Wallpaper", "JavaScript"),
+    ("mac-setup", "mac-setup", "Shell"),
 ]
 
 # Die Grafiken sind bewusst nur 800 px breit: Auf dem Handy skaliert GitHub sie
@@ -158,5 +160,5 @@ OUT.mkdir(exist_ok=True)
 for mode, t in THEMES.items():
     (OUT / f"header-{mode}.svg").write_text(header(t), encoding="utf-8")
     (OUT / f"stack-{mode}.svg").write_text(chips(t, STACK, "Tech-Stack"), encoding="utf-8")
-    for name, langs in PROJECTS:
-        (OUT / f"project-{name}-{mode}.svg").write_text(project(t, name, langs), encoding="utf-8")
+    for repo, name, langs in PROJECTS:
+        (OUT / f"project-{repo}-{mode}.svg").write_text(project(t, name, langs), encoding="utf-8")
